@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skin Disease Predictor | Modern Interface</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+   </head>
+   
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h3><i class="fas fa-stethoscope"></i> <span>SkinANS AI</span></h3>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" class="active" data-page="home"><i class="fas fa-home"></i> <span>Home</span></a></li>
+            <li><a href="#" data-page="prediction"><i class="fas fa-diagnoses"></i> <span>Prediction</span></a></li>
+            <li><a href="#" data-page="history"><i class="fas fa-history"></i> <span>History</span></a></li>
+            <li><a href="#" data-page="chatbot"><i class="fas fa-heartbeat"></i> <span>Health Tracker</span></a></li>
+            <li><a href="#" data-page="telemedicine"><i class="fas fa-user-md"></i> <span>Consult Doctor</span></a></li>
+            <li><a href="#" data-page="contact"><i class="fas fa-envelope"></i> <span>Contact Us</span></a></li>
+            <li><a href="#" id="logout"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <!-- Home Page -->
+        <div id="home-page" class="page active">
+            <div class="page-header">
+                <h1><i class="fas fa-home"></i> Welcome to Skin Disease Predictor</h1>
+                <p>Advanced AI-powered skin disease detection for all skin tones with personalized recommendations</p>
+            </div>
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3><i class="fas fa-diagnoses"></i> Quick Prediction</h3>
+                    <p>Upload skin image for instant analysis with our advanced AI model that works accurately across all skin tones.</p>
+                    <button onclick="showPage('prediction')">Start Prediction</button>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-heartbeat"></i> Health Tracker</h3>
+                    <p>Track your skin health progress over time with personalized insights and improvement recommendations.</p>
+                    <button onclick="showPage('chatbot')">Track Health</button>
+                </div>
+                <div class="card">
+                    <h3><i class="fas fa-user-md"></i> Doctor Consultation</h3>
+                    <p>Connect with certified dermatologists for professional advice and treatment plans.</p>
+                    <button onclick="showPage('telemedicine')">Consult Now</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Prediction Page -->
+        <div id="prediction-page" class="page">
+            <div class="page-header">
+                <h1><i class="fas fa-diagnoses"></i> Skin Disease Prediction</h1>
+                <p>Upload an image of your skin condition and provide symptoms for accurate AI-powered diagnosis</p>
+            </div>
+            
+            <div class="prediction-container">
+                <div class="upload-section">
+                    <h3><i class="fas fa-cloud-upload-alt"></i> Upload Skin Image</h3>
+                    <p>Select a clear, well-lit image of the affected skin area</p>
+                    
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="imageUpload" accept="image/*" hidden>
+                        <div class="upload-content">
+                            <div class="upload-icon">
+                                <i class="fas fa-file-image"></i>
+                            </div>
+                            <p>Click to upload or drag and drop</p>
+                            <p class="text-muted">JPG, PNG or WebP (Max. 5MB)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="preview-section" id="previewSection">
+                        <img id="imagePreview" src="#" alt="Preview">
+                        <div class="preview-actions">
+                            <button class="btn-remove" onclick="clearImage()"><i class="fas fa-trash"></i> Remove</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="symptoms-section">
+                    <h3><i class="fas fa-notes-medical"></i> Symptoms Information</h3>
+                    <p>Provide details about your symptoms for more accurate diagnosis</p>
+                    
+                    <div class="skin-tone-selector">
+                        <h4>Skin Tone</h4>
+                        <p>Select the closest match to your skin tone for better accuracy</p>
+                        <div class="skin-tone-options">
+                            <div class="skin-tone-option" style="background-color: var(--skin-light);" data-tone="light"></div>
+                            <div class="skin-tone-option" style="background-color: var(--skin-medium);" data-tone="medium"></div>
+                            <div class="skin-tone-option active" style="background-color: var(--skin-dark);" data-tone="dark"></div>
+                            <div class="skin-tone-option" style="background-color: var(--skin-deep);" data-tone="deep"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="symptoms-checklist">
+                        <h4>Common Symptoms</h4>
+                        <p>Select all symptoms you're experiencing</p>
+                        <div class="symptoms-grid">
+                            <label class="symptom-checkbox">
+                                <input type="checkbox" name="symptoms" value="itching">
+                                <span class="checkmark"></span>
+                                <span>Itching</span>
+                            </label>
+                            <label class="symptom-checkbox">
+                                <input type="checkbox" name="symptoms" value="redness">
+                                <span class="checkmark"></span>
+                                <span>Redness</span>
+                            </label>
+                            <label class="symptom-checkbox">
+                                <input type="checkbox" name="symptoms" value="pain">
+                                <span class="checkmark"></span>
+                                <span>Pain</span>
+                            </label>
+                            <label class="symptom-checkbox">
+                                <input type="checkbox" name="symptoms" value="swelling">
+                                <span class="checkmark"></span>
+                                <span>Swelling</span>
+                            </label>
+                            <label class="symptom-checkbox">
+                                <input type="checkbox" name="symptoms" value="blisters">
+                                <span class="checkmark"></span>
+                                <span>Blisters</span>
+                            </label>
+                            <label class="symptom-checkbox">
+                                <input type="checkbox" name="symptoms" value="dryness">
+                                <span class="checkmark"></span>
+                                <span>Dryness</span>
+                            </label>
+                            <label class="symptom-checkbox">
+                                <input type="checkbox" name="symptoms" value="flaking">
+                                <span class="checkmark"></span>
+                                <span>Flaking</span>
+                            </label>
+                            <label class="symptom-checkbox">
+                                <input type="checkbox" name="symptoms" value="rash">
+                                <span class="checkmark"></span>
+                                <span>Rash</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="additional-info">
+                        <h4>Additional Information</h4>
+                        <p>Describe your symptoms in more detail (duration, triggers, etc.)</p>
+                        <textarea id="symptoms" placeholder="e.g., The itching started 3 days ago and gets worse at night..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="predict-btn-container">
+                    <button id="predictBtn" onclick="predictDisease()" disabled>
+                        <i class="fas fa-search"></i> Analyze Image
+                    </button>
+                </div>
+            </div>
+            
+            <div class="skin-tone-inclusive">
+                <h3><i class="fas fa-globe-americas"></i> Inclusive AI Technology</h3>
+                <p>Our advanced AI model is trained on diverse skin tone datasets to ensure accurate diagnosis for all skin types</p>
+            </div>
+
+            <div id="result-section" class="result-section">
+                <div class="result-header">
+                    <h3><i class="fas fa-clipboard-list"></i> Analysis Results</h3>
+                    <span id="result-date"></span>
+                </div>
+                
+                <div class="result-content">
+                    <div class="diagnosis-card">
+                        <h4><i class="fas fa-diagnoses"></i> Diagnosis</h4>
+                        <div id="predictionResult"></div>
+                        <div class="confidence-meter">
+                            <div class="confidence-label">
+                                <span>Confidence Level</span>
+                                <span id="confidenceValue">0%</span>
+                            </div>
+                            <div class="confidence-bar">
+                                <div class="confidence-fill" id="confidenceFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="remedies-card">
+                        <h4><i class="fas fa-first-aid"></i> Recommended Care</h4>
+                        <div id="remediesSection">
+                                                        <div class="remedy-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <strong>Keep the area clean:</strong> Gently wash with mild soap and water
+                                </div>
+                            </div>
+                            <div class="remedy-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <strong>Avoid scratching:</strong> This can worsen the condition and lead to infection
+                                </div>
+                            </div>
+                            <div class="remedy-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <strong>Use recommended creams:</strong> Apply as directed by your healthcare provider
+                                </div>
+                            </div>
+                            <div class="remedy-item">
+                                <i class="fas fa-check-circle"></i>
+                                <div>
+                                    <strong>Monitor for changes:</strong> Contact a doctor if symptoms worsen
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Page -->
+        <div id="history-page" class="page">
+            <div class="page-header">
+                <h1><i class="fas fa-history"></i> Prediction History</h1>
+                <p>Review your previous skin analysis results and track progress over time</p>
+            </div>
+            <div id="history-list" class="history-list">
+                <div class="card">
+                    <h3>No History Yet</h3>
+                    <p>Your prediction history will appear here after you use the prediction feature.</p>
+                    <button onclick="showPage('prediction')">Make Your First Prediction</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Health Tracker Page -->
+        <div id="chatbot-page" class="page">
+            <div class="page-header">
+                <h1><i class="fas fa-heartbeat"></i> Health Tracker & Assistant</h1>
+                <p>Monitor your skin health progress and get personalized recommendations</p>
+            </div>
+            
+            <div class="tracker-container">
+                <div class="tracker-stats">
+                    <div class="stat-card">
+                        <h3><i class="fas fa-calendar-day"></i> Tracking Days</h3>
+                        <p id="trackingDays">7</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3><i class="fas fa-chart-line"></i> Improvement</h3>
+                        <p id="improvementScore">65%</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3><i class="fas fa-calendar-check"></i> Next Checkup</h3>
+                        <p id="nextCheckup">3 days</p>
+                    </div>
+                </div>
+                
+                <div class="tracker-upload">
+                    <h3><i class="fas fa-camera"></i> Daily Photo Upload</h3>
+                    <p>Upload today's skin condition photo to track progress</p>
+                    
+                    <input type="file" id="dailyPhoto" accept="image/*">
+                    <textarea id="dailyNotes" placeholder="Add notes about today's condition..." rows="3"></textarea>
+                    <input type="text" id="dailySymptoms" placeholder="Any symptoms today?">
+                    
+                    <button onclick="uploadDailyPhoto()">
+                        <i class="fas fa-cloud-upload-alt"></i> Upload & Analyze
+                    </button>
+                </div>
+                
+                <div class="chat-section">
+                    <h3><i class="fas fa-robot"></i> Health Assistant</h3>
+                    <p>Chat with our AI assistant for personalized skin health advice</p>
+                    
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="bot-message">
+                            <p><strong>Health Assistant:</strong> Hello! I'm here to help track your skin health journey. How are you feeling today?</p>
+                            <p><small>Today, 10:30 AM</small></p>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <input type="text" id="chatInput" placeholder="Ask me anything about your skin health...">
+                        <button onclick="sendChatMessage()">
+                            <i class="fas fa-paper-plane"></i> Send
+                        </button>
+                    </div>
+                </div>
+                
+                <button class="report-btn" onclick="generateProgressReport()">
+                    <i class="fas fa-chart-bar"></i> Generate Progress Report
+                </button>
+            </div>
+        </div>
+
+        <!-- Telemedicine Page -->
+        <div id="telemedicine-page" class="page">
+            <div class="page-header">
+                <h1><i class="fas fa-user-md"></i> Consult Dermatologist</h1>
+                <p>Book appointments with certified dermatologists for professional advice</p>
+            </div>
+            
+            <div class="telemedicine-container">
+                <div class="doctors-list">
+                    <h3><i class="fas fa-stethoscope"></i> Available Dermatologists</h3>
+                    <p>Select a doctor to book an appointment</p>
+                    
+                    <div class="doctor-card">
+                        <div class="doctor-header">
+                            <div class="doctor-avatar">RS</div>
+                            <div class="doctor-info">
+                                <h4>Dr. Rajesh Sharma</h4>
+                                <p>Dermatology Specialist</p>
+                                <div class="doctor-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span>4.7 (128 reviews)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p><i class="fas fa-graduation-cap"></i> 12+ years experience | MBBS, MD Dermatology</p>
+                        <p><i class="fas fa-map-marker-alt"></i> New Delhi, India</p>
+                        <p><i class="fas fa-clock"></i> Available: Mon-Fri, 9AM-6PM</p>
+                        <div class="doctor-actions">
+                            <button class="btn-select" onclick="selectDoctor(1)">Select Doctor</button>
+                            <button class="btn-profile" onclick="viewDoctorProfile(1)">View Profile</button>
+                        </div>
+                    </div>
+                    
+                    <div class="doctor-card">
+                        <div class="doctor-header">
+                            <div class="doctor-avatar">PM</div>
+                            <div class="doctor-info">
+                                <h4>Dr. Priya Mehta</h4>
+                                <p>Cosmetic Dermatologist</p>
+                                <div class="doctor-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>5.0 (94 reviews)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p><i class="fas fa-graduation-cap"></i> 8+ years experience | MBBS, DDVL</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Mumbai, India</p>
+                        <p><i class="fas fa-clock"></i> Available: Tue-Sat, 10AM-7PM</p>
+                        <div class="doctor-actions">
+                            <button class="btn-select" onclick="selectDoctor(2)">Select Doctor</button>
+                            <button class="btn-profile" onclick="viewDoctorProfile(2)">View Profile</button>
+                        </div>
+                    </div>
+                    
+                    <div class="doctor-card">
+                        <div class="doctor-header">
+                            <div class="doctor-avatar">AS</div>
+                            <div class="doctor-info">
+                                <h4>Dr. Anjali Singh</h4>
+                                <p>Pediatric Dermatologist</p>
+                                <div class="doctor-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span>4.9 (156 reviews)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p><i class="fas fa-graduation-cap"></i> 15+ years experience | MBBS, MD, DNB</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Bangalore, India</p>
+                        <p><i class="fas fa-clock"></i> Available: Mon-Sun, 8AM-8PM</p>
+                        <div class="doctor-actions">
+                            <button class="btn-select" onclick="selectDoctor(3)">Select Doctor</button>
+                            <button class="btn-profile" onclick="viewDoctorProfile(3)">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="appointment-form">
+                    <h3><i class="fas fa-calendar-plus"></i> Book Appointment</h3>
+                    <p>Fill in your details to schedule a consultation</p>
+                    
+                    <div class="form-group">
+                        <label for="patientName">Full Name</label>
+                        <input type="text" id="patientName" placeholder="Enter your full name">
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="patientEmail">Email Address</label>
+                            <input type="email" id="patientEmail" placeholder="Enter your email">
+                        </div>
+                        <div class="form-group">
+                            <label for="patientPhone">Phone Number</label>
+                            <input type="tel" id="patientPhone" placeholder="Enter your phone number">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="appointmentDate">Preferred Date</label>
+                            <input type="date" id="appointmentDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="appointmentTime">Preferred Time</label>
+                            <select id="appointmentTime">
+                                <option value="">Select time slot</option>
+                                <option value="09:00">09:00 AM</option>
+                                <option value="10:00">10:00 AM</option>
+                                <option value="11:00">11:00 AM</option>
+                                <option value="12:00">12:00 PM</option>
+                                <option value="14:00">02:00 PM</option>
+                                <option value="15:00">03:00 PM</option>
+                                <option value="16:00">04:00 PM</option>
+                                <option value="17:00">05:00 PM</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="consultationType">Consultation Type</label>
+                        <select id="consultationType">
+                            <option value="">Select consultation type</option>
+                            <option value="video">Video Call</option>
+                            <option value="audio">Audio Call</option>
+                            <option value="chat">Chat Consultation</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="patientCondition">Describe Your Condition</label>
+                        <textarea id="patientCondition" placeholder="Please describe your skin condition, symptoms, and any treatments you've tried..." rows="4"></textarea>
+                    </div>
+                    
+                    <button class="btn-book" onclick="bookAppointment()">
+                        <i class="fas fa-calendar-check"></i> Book Appointment
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact-page" class="page">
+            <div class="page-header">
+                <h1><i class="fas fa-envelope"></i> Contact Us</h1>
+                <p>Get in touch with our support team for any questions or assistance</p>
+            </div>
+            <div class="card">
+                <h3>Contact Information</h3>
+                <p><i class="fas fa-envelope"></i> Email: support@skinans-ai.com</p>
+                <p><i class="fas fa-phone"></i> Phone: +1-234-567-8900</p>
+                <p><i class="fas fa-map-marker-alt"></i> Address: 123 Healthcare St, Medical City, HC 12345</p>
+                <p><i class="fas fa-clock"></i> Support Hours: Mon-Sun, 9AM-9PM</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Page Navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('SkinANS AI Complete Interface Loaded');
+            
+            // Set up navigation
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                if (link.getAttribute('data-page')) {
+                    link.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const pageName = this.getAttribute('data-page');
+                        showPage(pageName);
+                    });
+                }
+            });
+            
+            // Set up image upload
+            setupImageUpload();
+            
+            // Set up skin tone selection
+            setupSkinToneSelection();
+            
+            // Set up logout
+            document.getElementById('logout').addEventListener('click', function(e) {
+                e.preventDefault();
+                if (confirm('Are you sure you want to logout?')) {
+                    window.location.href = 'index.html';
+                }
+            });
+        });
+        
+        // Show specific page
+        function showPage(pageName) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Update active menu item
+            document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            document.querySelector(`[data-page="${pageName}"]`).classList.add('active');
+            document.getElementById(pageName + '-page').classList.add('active');
+        }
+        
+        // Setup image upload functionality
+        function setupImageUpload() {
+            const uploadArea = document.getElementById('uploadArea');
+            const imageUpload = document.getElementById('imageUpload');
+            const previewSection = document.getElementById('previewSection');
+            const imagePreview = document.getElementById('imagePreview');
+            const predictBtn = document.getElementById('predictBtn');
+            
+            if (uploadArea && imageUpload) {
+                // Click to upload
+                uploadArea.addEventListener('click', function() {
+                    imageUpload.click();
+                });
+                
+                // Drag and drop functionality
+                uploadArea.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    uploadArea.style.borderColor = '#4361ee';
+                    uploadArea.style.backgroundColor = 'rgba(67, 97, 238, 0.1)';
+                });
+                
+                uploadArea.addEventListener('dragleave', function() {
+                    uploadArea.style.borderColor = '#4895ef';
+                    uploadArea.style.backgroundColor = 'rgba(67, 97, 238, 0.03)';
+                });
+                
+                uploadArea.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    uploadArea.style.borderColor = '#4895ef';
+                    uploadArea.style.backgroundColor = 'rgba(67, 97, 238, 0.03)';
+                    
+                    if (e.dataTransfer.files.length) {
+                        imageUpload.files = e.dataTransfer.files;
+                        handleImageSelection();
+                    }
+                });
+                
+                // File selection
+                imageUpload.addEventListener('change', handleImageSelection);
+                
+                function handleImageSelection() {
+                    const file = imageUpload.files[0];
+                    if (file) {
+                        // Validate file type
+                        if (!file.type.match('image.*')) {
+                            alert('Please select an image file (JPG, PNG, or WebP)');
+                            return;
+                        }
+                        
+                        // Validate file size (5MB)
+                        if (file.size > 5 * 1024 * 1024) {
+                            alert('File size must be less than 5MB');
+                            return;
+                        }
+                        
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            imagePreview.src = e.target.result;
+                            previewSection.style.display = 'block';
+                            predictBtn.disabled = false;
+                            predictBtn.style.background = 'linear-gradient(to right, #4361ee, #4895ef)';
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                }
+            }
+        }
+        
+        // Setup skin tone selection
+        function setupSkinToneSelection() {
+            const skinToneOptions = document.querySelectorAll('.skin-tone-option');
+            
+            skinToneOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    skinToneOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                    
+                    // You can use the selected skin tone for more accurate predictions
+                    const selectedTone = this.getAttribute('data-tone');
+                    console.log('Selected skin tone:', selectedTone);
+                });
+            });
+        }
+        
+        // Clear uploaded image
+        function clearImage() {
+            const imageUpload = document.getElementById('imageUpload');
+            const previewSection = document.getElementById('previewSection');
+            const predictBtn = document.getElementById('predictBtn');
+            
+            imageUpload.value = '';
+            previewSection.style.display = 'none';
+            predictBtn.disabled = true;
+            predictBtn.style.background = '#adb5bd';
+        }
+        
+        // Predict disease function
+        function predictDisease() {
+            const imageUpload = document.getElementById('imageUpload');
+            const predictBtn = document.getElementById('predictBtn');
+            const resultSection = document.getElementById('result-section');
+            const resultDate = document.getElementById('result-date');
+            const confidenceFill = document.getElementById('confidenceFill');
+            const confidenceValue = document.getElementById('confidenceValue');
+            
+            if (!imageUpload.files[0]) {
+                alert('Please upload an image first!');
+                return;
+            }
+            
+            // Show loading state
+            predictBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+            predictBtn.disabled = true;
+            
+            // Get selected symptoms
+            const selectedSymptoms = [];
+            document.querySelectorAll('input[name="symptoms"]:checked').forEach(checkbox => {
+                selectedSymptoms.push(checkbox.value);
+            });
+            
+            const additionalInfo = document.getElementById('symptoms').value;
+            
+            // Get selected skin tone
+            const selectedTone = document.querySelector('.skin-tone-option.active').getAttribute('data-tone');
+            
+            // Simulate API call (2 seconds)
+            setTimeout(function() {
+                // Show result section
+                resultSection.style.display = 'block';
+                resultDate.textContent = new Date().toLocaleString();
+                
+                // Generate random results for demo
+                const diseases = [
+                    { name: 'Fungal Infection', confidence: 0.87 },
+                    { name: 'Eczema', confidence: 0.82 },
+                    { name: 'Psoriasis', confidence: 0.79 },
+                    { name: 'Contact Dermatitis', confidence: 0.75 },
+                    { name: 'Acne', confidence: 0.73 }
+                ];
+                
+                const randomDisease = diseases[Math.floor(Math.random() * diseases.length)];
+                
+                // Update diagnosis
+                const predictionResult = document.getElementById('predictionResult');
+                predictionResult.innerHTML = `
+                    <h3 style="color: #4361ee; margin-bottom: 10px;">${randomDisease.name}</h3>
+                    <p>Based on your image and symptoms, our AI has detected signs of ${randomDisease.name.toLowerCase()}.</p>
+                    <p style="margin-top: 10px;"><strong>Skin Tone Considered:</strong> ${selectedTone.charAt(0).toUpperCase() + selectedTone.slice(1)}</p>
+                `;
+                
+                // Update confidence meter
+                const confidencePercent = Math.round(randomDisease.confidence * 100);
+                confidenceFill.style.width = `${confidencePercent}%`;
+                confidenceValue.textContent = `${confidencePercent}%`;
+                
+                // Reset button
+                predictBtn.innerHTML = '<i class="fas fa-search"></i> Analyze Image';
+                predictBtn.disabled = false;
+                
+                // Scroll to results
+                resultSection.scrollIntoView({ behavior: 'smooth' });
+                
+            }, 2000);
+        }
+        
+        // Health Tracker Functions
+        function uploadDailyPhoto() {
+            const dailyPhoto = document.getElementById('dailyPhoto');
+            
+            if (!dailyPhoto.files[0]) {
+                alert('Please select a photo to upload.');
+                return;
+            }
+            
+            alert('Photo uploaded successfully! Analysis in progress...');
+            
+            // Update stats (simulated)
+            document.getElementById('trackingDays').textContent = '8';
+            document.getElementById('improvementScore').textContent = '68%';
+            
+            // Add message to chat
+            const chatMessages = document.getElementById('chatMessages');
+            const newMessage = document.createElement('div');
+            newMessage.className = 'bot-message';
+            newMessage.innerHTML = `
+                <p><strong>Health Assistant:</strong> I've analyzed your daily photo. Your skin condition shows slight improvement from yesterday. Continue with your current treatment plan.</p>
+                <p><small>${new Date().toLocaleString()}</small></p>
+            `;
+            chatMessages.appendChild(newMessage);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Clear form
+            dailyPhoto.value = '';
+            document.getElementById('dailyNotes').value = '';
+            document.getElementById('dailySymptoms').value = '';
+        }
+        
+        function sendChatMessage() {
+            const chatInput = document.getElementById('chatInput');
+            const message = chatInput.value.trim();
+            
+            if (!message) return;
+            
+            const chatMessages = document.getElementById('chatMessages');
+            
+            // Add user message
+            const userMessage = document.createElement('div');
+            userMessage.className = 'user-message';
+            userMessage.innerHTML = `
+                <p><strong>You:</strong> ${message}</p>
+                <p><small>${new Date().toLocaleString()}</small></p>
+            `;
+            chatMessages.appendChild(userMessage);
+            
+            // Clear input
+            chatInput.value = '';
+            
+            // Simulate bot response
+            setTimeout(() => {
+                const botMessage = document.createElement('div');
+                botMessage.className = 'bot-message';
+                
+                let response = "Thank you for your message. For personalized advice regarding your skin health, please upload a photo of the affected area.";
+                
+                if (message.toLowerCase().includes('itch')) {
+                    response = "Itching can be a symptom of various conditions. Try applying a cool compress and avoid scratching. If it persists, consider consulting a dermatologist.";
+                } else if (message.toLowerCase().includes('red')) {
+                    response = "Redness can indicate inflammation or irritation. Keep the area clean and avoid potential allergens. Monitor for changes and consult if it worsens.";
+                } else if (message.toLowerCase().includes('dry')) {
+                    response = "For dry skin, I recommend using a fragrance-free moisturizer and avoiding hot showers. Drink plenty of water to stay hydrated.";
+                }
+                
+                botMessage.innerHTML = `
+                    <p><strong>Health Assistant:</strong> ${response}</p>
+                    <p><small>${new Date().toLocaleString()}</small></p>
+                `;
+                chatMessages.appendChild(botMessage);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 1000);
+        }
+        
+        function generateProgressReport() {
+            alert('Progress report generated! Your skin health has improved by 15% over the last 7 days. Continue with your current treatment for best results.');
+        }
+        
+        // Telemedicine Functions
+        let selectedDoctorId = null;
+        
+        function selectDoctor(doctorId) {
+            selectedDoctorId = doctorId;
+            alert(`Doctor ${doctorId} selected! Please fill out the appointment form.`);
+            
+            // Highlight selected doctor (in a real app, you would update UI)
+            document.querySelectorAll('.doctor-card').forEach(card => {
+                card.style.border = '1px solid #e9ecef';
+            });
+            
+            // In a real app, you would highlight the selected doctor card
+        }
+        
+        function viewDoctorProfile(doctorId) {
+            alert(`Opening profile for Doctor ${doctorId}. In a complete application, this would show detailed doctor information.`);
+        }
+        
+        function bookAppointment() {
+            if (!selectedDoctorId) {
+                alert('Please select a doctor first.');
+                return;
+            }
+            
+            const patientName = document.getElementById('patientName').value;
+            const patientEmail = document.getElementById('patientEmail').value;
+            const patientPhone = document.getElementById('patientPhone').value;
+            const appointmentDate = document.getElementById('appointmentDate').value;
+            const appointmentTime = document.getElementById('appointmentTime').value;
+            const consultationType = document.getElementById('consultationType').value;
+            const patientCondition = document.getElementById('patientCondition').value;
+            
+            if (!patientName || !patientEmail || !patientPhone || !appointmentDate || !appointmentTime || !consultationType || !patientCondition) {
+                alert('Please fill in all fields before booking an appointment.');
+                return;
+            }
+            
+            alert(`Appointment booked successfully!\n\nDoctor ID: ${selectedDoctorId}\nPatient: ${patientName}\nEmail: ${patientEmail}\nPhone: ${patientPhone}\nDate: ${appointmentDate}\nTime: ${appointmentTime}\nType: ${consultationType}\n\nYou will receive a confirmation email shortly.`);
+            
+            // Clear form
+            document.getElementById('patientName').value = '';
+            document.getElementById('patientEmail').value = '';
+            document.getElementById('patientPhone').value = '';
+            document.getElementById('appointmentDate').value = '';
+            document.getElementById('appointmentTime').value = '';
+            document.getElementById('consultationType').value = '';
+            document.getElementById('patientCondition').value = '';
+            
+            selectedDoctorId = null;
+        }
+    </script>
+</body>
+</html>
